@@ -1,14 +1,12 @@
-import Heading from "./components/atoms/Heading"
+import { Routes, Route } from 'react-router'
+import HomePage from './pages/HomePage'
+
 
 function App() {
   return(
-    <main className="flex flex-col min-h-screen items-center justify-center bg-blue-950">
-      <Heading>Sadra</Heading>
-      <p
-        className="pt-2 text-gray-600">
-          Aspiring web developer
-      </p>
-    </main>
+    <Routes>
+      <Route path="/" element={<HomePage />} />
+    </Routes> 
   )
 }
 
