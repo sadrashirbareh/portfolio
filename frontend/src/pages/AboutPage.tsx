@@ -3,9 +3,9 @@ import Heading from "../components/atoms/Heading"
 
 function AboutPage(){
   return(
-    <main className="flex flex-col min-h-screen items-center justify-center ">
+    <div className="flex flex-col flex-1 items-center justify-center text-white bg-blue-900">
       <Heading>About me</Heading>
-    </main>
+    </div>
   )
 }
 export default AboutPage
