@@ -1,9 +1,15 @@
+import { projects } from "../data/projects";
+import ProjectCard from "../components/organisms/ProjectCard";
 import Heading from "../components/atoms/Heading";
-
 export default function ProjectPage(){
     return(
-      <div className="flex flex-col flex-1 items-center justify-center text-white bg-blue-900">
-        <Heading>To Be Projects</Heading>
+      <div className="flex-1 p-6 ">  
+        <Heading>Projects</Heading>
+        <ul className="mt-6 grid items-start gap-4 sm:grid-cols-2  ">
+          {projects.map((project) =>(
+            <ProjectCard key={project.title} project={project}/>
+          ))}
+        </ul>
       </div>
     )
 }

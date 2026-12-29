@@ -1,7 +1,7 @@
 import { NavLink } from 'react-router'
 import { useState } from 'react'
 function linkClass({isActive}:{isActive:boolean}){
-    return isActive? 'font-bold underline' : 'text-blue-200 hover:text-white'
+    return isActive? 'text-blue-400 font-bold' : 'text-slate-400 hover:text-slate-100'
 }
 
 function Navbar() {
@@ -10,7 +10,7 @@ function Navbar() {
   }
   const [isOpen, setIsOpen] = useState(false);
   return (
-    <nav className="flex flex-col items-center gap-4 p-4 text-white bg-blue-900">
+    <nav className="flex flex-col items-center gap-4 p-4  bg-slate-950">
       <button className='sm:hidden' type='button' onClick={() =>setIsOpen(!isOpen)}>Menu</button>
       <div className={`${isOpen ? 'flex' : 'hidden '} flex-col items-center gap-4 sm:flex sm:flex-row`}>
         <NavLink onClick={closeMenu} to="/" className={linkClass}>Home</NavLink>

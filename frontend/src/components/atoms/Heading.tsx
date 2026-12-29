@@ -7,7 +7,7 @@ type HeadingProps = {
 function Heading({ children }: HeadingProps) {
   return (
     <h1
-        className='font-bold text-3xl'>
+        className='font-bold text-3xl text-slate-100'>
         {children}
     </h1>
   )
