@@ -1,5 +1,6 @@
 import type { Project } from "../../data/projects";
 import Heading from "../atoms/Heading";
+import Tag from "../atoms/Tag";
 
 type ProjectCardProps = {
     project:Project
@@ -14,15 +15,13 @@ function ProjectCard({ project }: ProjectCardProps){
         </p>
         <ul className="flex gap-2">
             {project.tech.map((tech) =>(
-                <li key={tech} className="rounded-full bg-blue-950 text-blue-200 px-3 py-1 text-sm" >
-                    {tech}
-                </li>
+                <Tag key={tech}>{tech}</Tag>
             ))}
         </ul>
         {project.githubUrl && <a 
             href={project.githubUrl}
-            className="text-slate-400 hover:underline hover:text-blue-400">
-                Code
+            className="text-slate-400  hover:text-blue-400">
+                Code here
             </a>}
     </article>
   )
