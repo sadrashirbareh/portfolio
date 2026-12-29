@@ -1,6 +1,6 @@
 import { Outlet } from 'react-router'
-import Navbar from '../organisms/NavBar'
-
+import Navbar from '../organisms/Navbar'
+import Footer from '../organisms/Footer'
 function MainLayout() {
   return (
     <div className="flex flex-col min-h-screen">
@@ -8,6 +8,7 @@ function MainLayout() {
       <main className="flex flex-col flex-1">
         <Outlet />
       </main>
+      <Footer />
     </div>
   )
 }
