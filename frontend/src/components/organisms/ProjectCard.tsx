@@ -13,14 +13,14 @@ function ProjectCard({ project }: ProjectCardProps){
         <p className="text-slate-300">
             {project.description}
         </p>
-        <ul className="flex gap-2">
+        <ul className="flex flex-wrap gap-2">
             {project.tech.map((tech) =>(
                 <Tag key={tech}>{tech}</Tag>
             ))}
         </ul>
         {project.githubUrl && <a 
             href={project.githubUrl}
-            className="text-slate-400  hover:text-blue-400">
+            className="text-slate-400 underline  hover:text-blue-400">
                 Code here
             </a>}
     </article>
