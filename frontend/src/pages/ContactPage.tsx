@@ -8,8 +8,9 @@ export default function ContactPage(){
     const [email, setEmail] = useState('')
     const [message, setMessage] = useState('')
     const [errors, setErrors] = useState<{ name?: string; email?: string; message?: string }>({})
+    const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle')
     const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
-    function handleSubmit(e: SubmitEvent) {
+     async function handleSubmit(e: SubmitEvent) {
       e.preventDefault()
       const newErrors: typeof errors = {}
 
@@ -23,8 +24,25 @@ export default function ContactPage(){
 
       if (Object.keys(newErrors).length > 0) return
 
-      console.log({ name, email, message })
-      
+      setStatus('sending')
+
+      try {
+        const response = await fetch('https://formspree.io/f/xwlbzkwl', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ name, email, message }),
+        })
+
+        if (!response.ok) throw new Error('Request failed')
+
+        setStatus('success')
+        setEmail('')
+        setMessage('')
+        setName('')
+      } catch {
+        setStatus('error')
+      } 
+        
 
     }
     return(
@@ -44,7 +62,18 @@ export default function ContactPage(){
               ></textarea>
               {errors.message && <p className="text-sm text-red-400">{errors.message}</p>}                        
             </div>
-            <button type="submit" className="rounded bg-blue-600 p-2 text-white hover:bg-blue-500">Send</button>
+            <button 
+              type="submit" 
+              disabled={status === 'sending'} 
+              className="rounded bg-blue-600 p-2 text-white hover:bg-blue-500">
+                {status === 'sending' ? 'Sending...' : 'Send'}
+            </button>
+            {status === 'success' && (
+              <p className="text-sm text-green-400">Thanks! Your message was sent.</p>
+            )}
+            {status === 'error' && (
+              <p className="text-sm text-red-400">Something went wrong. Please try again.</p>
+            )}
           </form>
           
         
