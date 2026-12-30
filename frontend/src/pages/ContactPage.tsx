@@ -2,6 +2,7 @@ import { useState } from "react";
 import FormField from "../components/molecules/FormField";
 import Heading from "../components/atoms/Heading";
 import type { SubmitEvent } from "react"
+import { Button } from "../components/atoms/Button";
 
 export default function ContactPage(){
     const [name, setName] = useState('')
@@ -16,7 +17,7 @@ export default function ContactPage(){
 
       if (!name.trim()) newErrors.name = 'Please enter your name.'
       if (!email.trim()) newErrors.email = 'Please enter your email.'
-      else if (!emailPattern.test(email)) newErrors.email = 'Please enter a valid email, like name@example.com.'
+      else if (!emailPattern.test(email)) newErrors.email = 'Please enter a valid email.'
       if (!message.trim()) newErrors.message = 'Please write a message'
       // your checks for email and message go here
 
@@ -49,31 +50,33 @@ export default function ContactPage(){
       <div className="flex-1 w-full max-w-md mx-auto p-6 flex flex-col justify-center gap-6">
           <Heading>Contact me</Heading>
           <form noValidate className="flex flex-col gap-4" onSubmit={handleSubmit}>
-            <FormField  label="Name:" id="name" value={name} onChange={setName} error={errors.name} ></FormField>
-            <FormField type="email" label="Email" id="email" value={email} onChange={setEmail} error={errors.email}></FormField>
+            <FormField placeholder="name"  label="Name:" id="name" value={name} onChange={setName} error={errors.name} ></FormField>
+            <FormField type="email" placeholder="name@example.com" label="Email" id="email" value={email} onChange={setEmail} error={errors.email}></FormField>
             <div className="flex flex-col gap-1">
-              <label htmlFor="message"  >Your request</label>
+              <label htmlFor="message"  >Your request:</label>
               <textarea
+                placeholder="Tell me about your project"
                 rows={5}
                 id="message"
-                className=" rounded border border-slate-700 bg-slate-800 p-2" 
+                className=" rounded border border-slate-700 bg-slate-800 p-2 placeholder:text-slate-500" 
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
               ></textarea>
-              {errors.message && <p className="text-sm text-red-400">{errors.message}</p>}                        
+              <p className="min-h-5 text-sm text-red-400" aria-live="polite">
+                {errors.message}
+              </p>                        
             </div>
-            <button 
-              type="submit" 
-              disabled={status === 'sending'} 
-              className="rounded bg-blue-600 p-2 text-white hover:bg-blue-500">
-                {status === 'sending' ? 'Sending...' : 'Send'}
-            </button>
-            {status === 'success' && (
-              <p className="text-sm text-green-400">Thanks! Your message was sent.</p>
-            )}
-            {status === 'error' && (
-              <p className="text-sm text-red-400">Something went wrong. Please try again.</p>
-            )}
+            <Button type="submit"
+              disabled={status === 'sending'}>
+              {status === 'sending' ? 'Sending...' : 'Send'}
+            </Button>
+            <p
+              className={`min-h-5 text-sm ${status === 'error' ? 'text-red-400' : 'text-green-400'}`}
+              aria-live="polite"
+            >
+              {status === 'success' && 'Thanks! Your message was sent.'}
+              {status === 'error' && 'Something went wrong. Please try again.'}
+            </p>
           </form>
           
         
