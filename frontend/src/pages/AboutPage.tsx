@@ -5,6 +5,7 @@ import { skills } from "../data/skills"
 function AboutPage(){
   return(
     <div className=" w-full max-w-5xl mx-auto p-6 grid grid-cols-1 content-center gap-8 md:grid-cols-[2fr_1fr] md:items-center">
+       <title>About | Sadra Shirbareh</title>
       <section className="flex flex-col gap-4">
         <Heading>About me</Heading>
         <p>

@@ -48,6 +48,7 @@ export default function ContactPage(){
     }
     return(
       <div className="flex-1 w-full max-w-md mx-auto p-6 flex flex-col justify-center gap-6">
+          <title>Contact | Sadra Shirbareh</title>
           <Heading>Contact me</Heading>
           <form noValidate className="flex flex-col gap-4" onSubmit={handleSubmit}>
             <FormField placeholder="name"  label="Name:" id="name" value={name} onChange={setName} error={errors.name} ></FormField>
