@@ -8,7 +8,9 @@ export default function ProjectPage(){
         <Heading>Projects</Heading>
         <ul className="mt-6 grid items-start gap-4 sm:grid-cols-2  ">
           {projects.map((project) =>(
-            <ProjectCard key={project.title} project={project}/>
+            <li key={project.title}>
+              <ProjectCard project={project}/>
+            </li>
           ))}
         </ul>
       </div>
